@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Review Detail - AI Code Reviewer{% endblock %}
+{% block content %}
+<a href="/history/" class="btn btn-sm btn-outline-secondary mb-3"><i class="bi bi-arrow-left"></i> Back to History</a>
+
+<div id="detailContainer">
+  <div class="text-center text-secondary py-5"><div class="spinner-border"></div></div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>const REVIEW_ID = {{ review_id }};</script>
+<script src="/static/js/history_detail.js"></script>
+{% endblock %}

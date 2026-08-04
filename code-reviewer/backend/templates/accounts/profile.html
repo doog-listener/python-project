@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Profile - AI Code Reviewer{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4"><i class="bi bi-person-circle me-1"></i>My Profile</h3>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card p-4 text-center">
+      <img id="avatarPreview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect width='96' height='96' fill='%236366f1'/><text x='50%25' y='58%25' font-size='40' fill='white' text-anchor='middle' font-family='sans-serif'>?</text></svg>" class="avatar-preview mx-auto mb-3" alt="Avatar">
+      <input type="file" id="avatarInput" class="form-control form-control-sm mb-2" accept="image/*">
+      <h5 class="fw-bold mb-0" id="profileUsername">-</h5>
+      <p class="text-secondary small mb-3" id="profileEmail">-</p>
+      <div class="row text-center">
+        <div class="col">
+          <div class="fs-4 fw-bold" id="profileTotalReviews">-</div>
+          <div class="text-secondary small">Reviews</div>
+        </div>
+        <div class="col">
+          <div class="fs-6 fw-bold text-capitalize" id="profileFavLang">-</div>
+          <div class="text-secondary small">Top Language</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <h6 class="fw-bold mb-3">Edit Profile</h6>
+      <form id="profileForm">
+        <div class="mb-3">
+          <label class="form-label">Bio</label>
+          <textarea id="bio" class="form-control" rows="3" maxlength="255" placeholder="Tell us a bit about yourself..."></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Preferred Language</label>
+          <select id="favoriteLanguage" class="form-select">
+            <option value="">No preference</option>
+            <option value="python">Python</option>
+            <option value="c">C</option>
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="go">Go</option>
+            <option value="rust">Rust</option>
+            <option value="php">PHP</option>
+            <option value="csharp">C#</option>
+            <option value="kotlin">Kotlin</option>
+            <option value="swift">Swift</option>
+          </select>
+        </div>
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" id="darkModePref">
+          <label class="form-check-label" for="darkModePref">Prefer Dark Mode</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+          <span class="spinner-border spinner-border-sm d-none" id="saveSpinner"></span>
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/profile.js"></script>
+{% endblock %}
