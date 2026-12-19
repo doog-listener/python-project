@@ -17,11 +17,20 @@ db.sqlite3-journal
 
 # Environment secrets
 .env
+.env.*
+!.env.example
 
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
+
+# Runtime data and generated archives
+*.zip
+/backend/logs/*
+!/backend/logs/.gitkeep
+/backend/media/*
+!/backend/media/.gitkeep
 
 # Docker
 *.pid

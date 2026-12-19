@@ -182,7 +182,11 @@ pip install -r requirements.txt
 
 # 4. Configure environment variables
 cp ../.env.example .env
-# then edit .env and add your GEMINI_API_KEY or OPENAI_API_KEY
+# Generate a unique Django key:
+python -c "import secrets; print(secrets.token_urlsafe(64))"
+# Put the generated value in SECRET_KEY in .env.
+# Set DEBUG=True only for local development.
+# Add your GEMINI_API_KEY or OPENAI_API_KEY.
 
 # 5. Run migrations
 python manage.py migrate
