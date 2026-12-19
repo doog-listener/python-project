@@ -32,7 +32,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend /app
 
 # Collect static files (CSS/JS) into STATIC_ROOT so whitenoise/nginx can serve them.
-RUN python manage.py collectstatic --noinput --settings=backend_config.settings || true
+RUN SECRET_KEY=build-only-not-for-runtime DEBUG=False python manage.py collectstatic --noinput --settings=backend_config.settings
 
 EXPOSE 8000
 

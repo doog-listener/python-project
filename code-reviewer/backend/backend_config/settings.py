@@ -18,7 +18,9 @@ hard-coded in the source code (12-factor app principle).
 
 from datetime import timedelta
 from pathlib import Path
+
 from decouple import config, Csv
+from django.core.exceptions import ImproperlyConfigured
 
 # BASE_DIR points to the "backend" folder (where manage.py lives).
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,12 +28,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 # CORE SECURITY SETTINGS
 # ---------------------------------------------------------------------------
-# SECRET_KEY is used by Django to sign cookies, sessions, tokens, etc.
-# NEVER commit the real value to GitHub -- it lives in your local .env file.
-SECRET_KEY = config("SECRET_KEY", default="django-insecure-change-me-in-env-file")
+# DEBUG defaults to False so an omitted environment setting cannot expose
+# detailed error pages. Set DEBUG=True explicitly only for local development.
+DEBUG = config("DEBUG", default=False, cast=bool)
 
-# DEBUG=True shows detailed error pages -- only use this on your own machine.
-DEBUG = config("DEBUG", default=True, cast=bool)
+# SECRET_KEY signs sessions, cookies, and JWTs. Never use a known fallback:
+# fail at startup if the deployment has not supplied a unique key.
+SECRET_KEY = config("SECRET_KEY", default="").strip()
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "SECRET_KEY is required. Generate a unique value and set it in the environment."
+    )
 
 # Comma separated list of domains allowed to serve this app, e.g.
 # ALLOWED_HOSTS=localhost,127.0.0.1,myapp.com
@@ -109,7 +116,7 @@ if config("USE_POSTGRES", default=False, cast=bool):
             "ENGINE": "django.db.backends.postgresql",
             "NAME": config("POSTGRES_DB", default="code_reviewer"),
             "USER": config("POSTGRES_USER", default="postgres"),
-            "PASSWORD": config("POSTGRES_PASSWORD", default="postgres"),
+            "PASSWORD": config("POSTGRES_PASSWORD"),
             "HOST": config("POSTGRES_HOST", default="localhost"),
             "PORT": config("POSTGRES_PORT", default="5432"),
         }
